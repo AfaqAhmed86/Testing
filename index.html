@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: #262626;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            border-bottom: 1px solid #dbdbdb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #262626;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #0095f6;
+        }
+
+        .search-bar {
+            width: 215px;
+            padding: 7px 12px;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            font-size: 14px;
+            color: #262626;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            color: #262626;
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        /* Create Post Button */
+        .create-post-btn {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* Posts Section */
+        .posts {
+            flex: 1;
+        }
+
+        /* Posts Controls */
+        .posts-controls {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .posts-search {
+            position: relative;
+            width: 250px;
+        }
+
+        .posts-search input {
+            width: 100%;
+            padding: 8px 12px 8px 36px;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+        }
+
+        .posts-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+
+        .posts-sort {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .posts-sort select {
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        /* Stories Section */
+        .stories {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            padding: 16px 0;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 66px;
+        }
+
+        .story-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            padding: 2px;
+            position: relative;
+            background: #fff;
+            overflow: visible;
+        }
+
+        .story-avatar::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: conic-gradient(#f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+            animation: storyRing 5s linear infinite;
+            z-index: 0;
+        }
+
+        .story-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-username {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #262626;
+            max-width: 74px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .story-count {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            background: #0095f6;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            display: none;
+        }
+
+        .add-story {
+            cursor: pointer;
+        }
+
+        .add-story .story-avatar {
+            background: #fff;
+            border: 2px dashed #dbdbdb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0095f6;
+        }
+
+        .add-story .story-avatar i {
+            font-size: 22px;
+        }
+
+        .add-story:hover .story-avatar {
+            border-color: #0095f6;
+            color: #006db3;
+        }
+
+        .add-story .story-avatar::before {
+            display: none;
+            animation: none;
+        }
+
+        @keyframes storyRing {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Post Styles */
+        .post {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+        }
+
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .post-username {
+            font-weight: 600;
+            color: #262626;
+            text-decoration: none;
+        }
+
+        .post-options {
+            margin-left: auto;
+            font-size: 18px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .post-options-menu {
+            position: absolute;
+            top: 30px;
+            right: 0;
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            width: 150px;
+            display: none;
+        }
+
+        .post-options-menu.active {
+            display: block;
+        }
+
+        .post-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .post-option:last-child {
+            border-bottom: none;
+        }
+
+        .post-option:hover {
+            background-color: #fafafa;
+        }
+
+        .post-option.delete {
+            color: #ed4956;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+        }
+
+        .post-actions {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .post-actions-left {
+            display: flex;
+            gap: 16px;
+        }
+
+        .post-actions i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .post-likes {
+            padding: 0 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .post-caption {
+            padding: 0 16px;
+            margin-bottom: 8px;
+        }
+
+        .post-caption a {
+            font-weight: 600;
+            color: #262626;
+            text-decoration: none;
+        }
+
+        .post-comments {
+            padding: 0 16px;
+            color: #8e8e8e;
+            margin-bottom: 8px;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .comment-username {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .post-time {
+            padding: 0 16px 12px;
+            color: #8e8e8e;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .post-add-comment {
+            padding: 12px 16px;
+            border-top: 1px solid #efefef;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .post-add-comment input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .post-add-comment button {
+            background: none;
+            border: none;
+            color: #0095f6;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .post-add-comment button.active {
+            opacity: 1;
+        }
+
+        /* Comment Controls */
+        .comment-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            border-bottom: 1px solid #efefef;
+            background-color: #fafafa;
+        }
+
+        .comment-search {
+            position: relative;
+            width: 150px;
+        }
+
+        .comment-search input {
+            width: 100%;
+            padding: 6px 10px 6px 30px;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            font-size: 12px;
+            background-color: white;
+        }
+
+        .comment-search i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+
+        .comment-sort {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .comment-sort select {
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        /* Emoji Picker */
+
+
+        /* Enhanced Emoji Picker Styles */
+        .emoji-picker {
+            position: absolute;
+            bottom: 50px;
+            right: 16px;
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            width: 280px;
+            height: 220px;
+            overflow-y: auto;
+            display: none;
+            padding: 12px;
+        }
+
+        .emoji-picker.active {
+            display: block;
+        }
+
+        .emoji-category {
+            margin-bottom: 12px;
+        }
+
+        .emoji-category-title {
+            font-size: 12px;
+            color: #8e8e8e;
+            margin-bottom: 6px;
+            padding: 4px 0;
+            border-bottom: 1px solid #efefef;
+            font-weight: 600;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+        }
+
+        .emoji {
+            font-size: 20px;
+            cursor: pointer;
+            text-align: center;
+            padding: 6px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+        }
+
+        .emoji:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.1);
+        }
+
+        .emoji-button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 8px;
+            color: #8e8e8e;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .emoji-button:hover {
+            color: #262626;
+            background-color: #f0f0f0;
+        }
+
+        .emoji-button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            margin-right: 8px;
+            color: #8e8e8e;
+        }
+
+        .emoji-button:hover {
+            color: #262626;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .profile-summary {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin-right: 16px;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-username {
+            font-weight: 600;
+            color: #262626;
+            text-decoration: none;
+        }
+
+        .profile-name {
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+
+        .switch {
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .suggestions {
+            margin-top: 20px;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .suggestions-title {
+            color: #8e8e8e;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .see-all {
+            color: #262626;
+            font-weight: 600;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .suggestion {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .suggestion-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .suggestion-info {
+            flex: 1;
+        }
+
+        .suggestion-username {
+            font-weight: 600;
+            color: #262626;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .suggestion-text {
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+
+        .follow {
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #c7c7c7;
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #c7c7c7;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .search-bar {
+                display: none;
+            }
+
+            .posts-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .posts-search {
+                width: 100%;
+            }
+
+            .comment-controls {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .comment-search {
+                width: 100%;
+            }
+        }
+
+        /* Animation for like button */
+        .fa-heart {
+            transition: all 0.3s ease;
+        }
+
+        .liked {
+            color: #ed4956;
+        }
+
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #8e8e8e;
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+        }
+
+        /* Create Post Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .create-post-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 800px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .create-post-sidebar {
+            width: 350px;
+            border-right: 1px solid #dbdbdb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .create-post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .create-post-title {
+            font-weight: 600;
+        }
+
+        .create-post-next,
+        .create-post-share {
+            color: #0095f6;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .create-post-next.active,
+        .create-post-share.active {
+            opacity: 1;
+        }
+
+        .create-post-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .create-post-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #262626;
+        }
+
+        .create-post-text {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .create-post-btn-large {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .image-preview-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fafafa;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .create-post-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .user-username {
+            font-weight: 600;
+        }
+
+        .caption-container {
+            flex: 1;
+            padding: 16px;
+        }
+
+        .caption-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 16px;
+            min-height: 200px;
+            font-family: inherit;
+        }
+
+        .caption-input::placeholder {
+            color: #8e8e8e;
+        }
+
+        .create-post-step {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .create-post-step.active {
+            display: flex;
+        }
+
+        /* Share Modal */
+        .share-modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 400px;
+            max-width: 90%;
+            padding: 16px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #dbdbdb;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 0;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px 0;
+        }
+
+        .modal-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .modal-option:hover {
+            background-color: #fafafa;
+        }
+
+        .modal-option i {
+            font-size: 24px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .copy-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 8px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+        }
+
+        .copy-link input {
+            flex: 1;
+            border: none;
+            outline: none;
+        }
+
+        .copy-link button {
+            background: none;
+            border: none;
+            color: #0095f6;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Story Preview Modal */
+        .story-preview-content {
+            width: 430px;
+        }
+
+        .story-preview-body {
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .story-preview-frame {
+            position: relative;
+            padding: 6px;
+            border-radius: 16px;
+            background: #fff;
+            overflow: visible;
+            --story-progress: 0deg;
+        }
+
+        .story-preview-frame::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 16px;
+            background: conic-gradient(#f09433 var(--story-progress), #e0e0e0 0);
+            z-index: 0;
+        }
+
+        .story-preview-frame img {
+            max-width: 100%;
+            border-radius: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 16px 16px;
+        }
+
+        .modal-actions button {
+            border: none;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-actions .secondary {
+            background: #efefef;
+            color: #262626;
+        }
+
+        .modal-actions .primary {
+            background: #0095f6;
+            color: white;
+        }
+
+        .modal-actions .danger {
+            background: #ed4956;
+            color: white;
+        }
+
+        /* Message Modal Styles */
+        .message-modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 800px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .message-sidebar {
+            width: 350px;
+            border-right: 1px solid #dbdbdb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .message-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .new-message-btn {
+            background: none;
+            border: none;
+            color: #0095f6;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .message-search {
+            padding: 10px 16px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .message-search input {
+            width: 100%;
+            padding: 8px 12px;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .message-search input:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversation {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .conversation:hover {
+            background-color: #fafafa;
+        }
+
+        .conversation.active {
+            background-color: #f0f8ff;
+        }
+
+        .conversation-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-user {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .conversation-preview {
+            color: #8e8e8e;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-time {
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+
+        .message-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-chat-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .message-chat-user {
+            font-weight: 600;
+            margin-left: 12px;
+        }
+
+        .message-chat-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 16px;
+        }
+
+        .message-chat-actions i {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .message-chat-area {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #f9fafb;
+        }
+
+        /* Chat message bubbles */
+        .chat-msg {
+            max-width: 70%;
+            padding: 10px 12px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .chat-msg.me {
+            background: #0095f6;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-msg.other {
+            background: #eaeaea;
+            color: #111;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-msg-time {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .message-input-area {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-top: 1px solid #dbdbdb;
+            background: #fff;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #dbdbdb;
+            border-radius: 22px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .message-send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: #0095f6;
+            color: white;
+            font-size: 18px;
+            margin-left: 12px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: grid;
+            place-items: center;
+        }
+
+        .message-send-btn:hover {
+            transform: scale(1.05);
+            background: #007fd1;
+        }
+
+        .no-conversation {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .no-conversation-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            color: #dbdbdb;
+        }
+
+        .no-conversation-text {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .no-conversation-subtext {
+            color: #8e8e8e;
+            margin-bottom: 20px;
+        }
+
+        /* Edit Post Modal */
+        .edit-post-modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 800px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .edit-post-sidebar {
+            width: 350px;
+            border-right: 1px solid #dbdbdb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .edit-post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .edit-post-title {
+            font-weight: 600;
+        }
+
+        .edit-post-save {
+            color: #0095f6;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-post-body {
+            flex: 1;
+            padding: 16px;
+        }
+
+        .edit-caption-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 16px;
+            min-height: 200px;
+            font-family: inherit;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .edit-image-preview {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Social<span>Connect</span></a>
+                <input type="text" class="search-bar" placeholder="Search">
+                <div class="nav-icons">
+                    <a href="#" class="active"><i class="fas fa-home"></i></a>
+                    <a href="#" id="messageIcon"><i class="fab fa-facebook-messenger"></i></a>
+                    <a href="#"><i class="far fa-compass"></i></a>
+                    <a href="#"><i class="far fa-heart"></i></a>
+                    <a href="#"><i class="far fa-user"></i></a>
+                    <button class="create-post-btn" onclick="openCreatePostModal()">
+                        <i class="fas fa-plus"></i> Create
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Posts Section -->
+            <div class="posts">
+                <!-- Posts Controls -->
+                <div class="posts-controls">
+                    <div class="posts-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search posts..." id="postsSearch" onkeyup="searchPosts()">
+                    </div>
+                    <div class="posts-sort">
+                        <span>Sort by:</span>
+                        <select id="postsSort" onchange="sortPosts()">
+                            <option value="newest">Newest</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="username">Username</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Stories -->
+                <div class="stories" id="storiesContainer">
+                    <div class="story add-story" onclick="triggerStoryUpload()">
+                        <div class="story-avatar">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="story-username">Add Story</div>
+                    </div>
+                    <div class="story" id="yourStoryTile">
+                        <div class="story-avatar">
+                            <img id="yourStoryImage" src="https://randomuser.me/api/portraits/women/32.jpg"
+                                alt="Your Story">
+                            <div class="story-count" id="storyCountBadge"></div>
+                        </div>
+                        <div class="story-username">Your Story</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="johndoe">
+                        </div>
+                        <div class="story-username">johndoe</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="sarah_m">
+                        </div>
+                        <div class="story-username">sarah_m</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="mike_t">
+                        </div>
+                        <div class="story-username">mike_t</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="emily_j">
+                        </div>
+                        <div class="story-username">emily_j</div>
+                    </div>
+                </div>
+                <input type="file" id="storyUploadInput" accept="image/*" style="display: none;">
+
+                <!-- User Created Posts Will Appear Here -->
+                <div id="home-posts-container">
+                    <!-- Posts will be dynamically added here -->
+                </div>
+
+                <!-- Sample Post 1 -->
+                <div class="post" data-post-id="1" data-username="johndoe" data-likes="1234" data-timestamp="2">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="johndoe" class="post-avatar">
+                        <a href="#" class="post-username">johndoe</a>
+                        <div class="post-options">
+                            <i class="fas fa-ellipsis-h" onclick="togglePostOptions(this)"></i>
+                            <div class="post-options-menu">
+                                <div class="post-option" onclick="editPost('1')">
+                                    <i class="fas fa-edit"></i>
+                                    <span>Edit Post</span>
+                                </div>
+                                <div class="post-option delete" onclick="deletePost('1')">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Delete Post</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                        alt="Post Image" class="post-image">
+                    <div class="post-actions">
+                        <div class="post-actions-left">
+                            <i class="far fa-heart" onclick="toggleLike(this)"></i>
+                            <i class="far fa-comment" onclick="focusComment(this)"></i>
+                            <i class="far fa-paper-plane" onclick="openShareModal('1')"></i>
+                        </div>
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                    <div class="post-likes"><span class="like-count">1,234</span> likes</div>
+                    <div class="post-caption">
+                        <a href="#" class="post-username">johndoe</a>
+                        Beautiful sunset at the beach! #sunset #beach #vacation
+                    </div>
+
+                    <!-- Comment Controls -->
+                    <div class="comment-controls">
+                        <div class="comment-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search comments..." onkeyup="searchComments(this)">
+                        </div>
+                        <div class="comment-sort">
+                            <span>Sort by:</span>
+                            <select onchange="sortComments(this)">
+                                <option value="newest">Newest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="likes">Most Liked</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="post-comments">
+                        <div class="comment">
+                            <span class="comment-username">sarah_m</span>
+                            <span class="comment-text">Amazing shot! 😍</span>
+                        </div>
+                        <div class="comment">
+                            <span class="comment-username">mike_t</span>
+                            <span class="comment-text">Wish I was there!</span>
+                        </div>
+                        <div class="view-comments">View all <span class="comment-count">24</span> comments</div>
+                    </div>
+                    <div class="post-time">2 HOURS AGO</div>
+                    <div class="post-add-comment">
+                        <button class="emoji-button" onclick="toggleEmojiPicker(this)">😊</button>
+                        <input type="text" placeholder="Add a comment..." onkeyup="toggleCommentButton(this)">
+                        <button class="post-comment-btn" onclick="addComment(this)" disabled>Post</button>
+                        <div class="emoji-picker">
+                            <div class="emoji-category">
+                                <div class="emoji-category-title">Smileys & People</div>
+                                <div class="emoji-grid">
+                                    <div class="emoji" onclick="insertEmoji(this)">😀</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😃</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😄</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😁</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😆</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😅</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😂</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤣</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😊</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😇</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙂</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙃</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😉</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😌</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😍</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥰</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😘</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😗</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😙</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😚</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😋</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😛</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😝</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😜</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤪</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤨</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🧐</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤓</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😎</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤩</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥳</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😏</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😒</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😞</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😔</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😟</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😕</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙁</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">☹️</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😣</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😖</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😫</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😩</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥺</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😢</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😭</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😤</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😠</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😡</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤬</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤯</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😳</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥵</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥶</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😱</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😨</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😰</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😥</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😓</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤗</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤔</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤭</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤫</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤥</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😶</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😐</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😑</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😬</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙄</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😯</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😦</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😧</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😮</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😲</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥱</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😴</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤤</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😪</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😵</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤐</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥴</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤢</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤮</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤧</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😷</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤒</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤕</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤑</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤠</div>
+                                </div>
+                            </div>
+                            <div class="emoji-category">
+                                <div class="emoji-category-title">Objects & Symbols</div>
+                                <div class="emoji-grid">
+                                    <div class="emoji" onclick="insertEmoji(this)">❤️</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">💕</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👍</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👎</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🔥</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">💯</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">✨</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🌟</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🎉</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙏</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👏</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤝</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">💪</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👀</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👋</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">✌️</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Post 2 -->
+                <div class="post" data-post-id="2" data-username="sarah_m" data-likes="2100" data-timestamp="5">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="sarah_m" class="post-avatar">
+                        <a href="#" class="post-username">sarah_m</a>
+                        <div class="post-options">
+                            <i class="fas fa-ellipsis-h" onclick="togglePostOptions(this)"></i>
+                            <div class="post-options-menu">
+                                <div class="post-option" onclick="editPost('2')">
+                                    <i class="fas fa-edit"></i>
+                                    <span>Edit Post</span>
+                                </div>
+                                <div class="post-option delete" onclick="deletePost('2')">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Delete Post</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80"
+                        alt="Post Image" class="post-image">
+                    <div class="post-actions">
+                        <div class="post-actions-left">
+                            <i class="far fa-heart" onclick="toggleLike(this)"></i>
+                            <i class="far fa-comment" onclick="focusComment(this)"></i>
+                            <i class="far fa-paper-plane" onclick="openShareModal('2')"></i>
+                        </div>
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                    <div class="post-likes"><span class="like-count">2,100</span> likes</div>
+                    <div class="post-caption">
+                        <a href="#" class="post-username">sarah_m</a> My morning routine ✨ #morning #routine #selfcare
+                    </div>
+
+                    <!-- Comment Controls -->
+                    <div class="comment-controls">
+                        <div class="comment-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search comments..." onkeyup="searchComments(this)">
+                        </div>
+                        <div class="comment-sort">
+                            <span>Sort by:</span>
+                            <select onchange="sortComments(this)">
+                                <option value="newest">Newest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="likes">Most Liked</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="post-comments">
+                        <div class="comment">
+                            <span class="comment-username">johndoe</span>
+                            <span class="comment-text">Looks so peaceful!</span>
+                        </div>
+                        <div class="view-comments">View all <span class="comment-count">342</span> comments</div>
+                    </div>
+                    <div class="post-time">5 HOURS AGO</div>
+                    <div class="post-add-comment">
+                        <button class="emoji-button" onclick="toggleEmojiPicker(this)">😊</button>
+                        <input type="text" placeholder="Add a comment..." onkeyup="toggleCommentButton(this)">
+                        <button class="post-comment-btn" onclick="addComment(this)" disabled>Post</button>
+                        <div class="emoji-picker">
+                            <div class="emoji-category">
+                                <div class="emoji-category-title">Smileys & People</div>
+                                <div class="emoji-grid">
+                                    <div class="emoji" onclick="insertEmoji(this)">😀</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😃</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😄</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😁</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😆</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😅</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😂</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤣</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😊</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😇</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙂</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙃</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😉</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😌</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😍</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥰</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😘</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😗</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😙</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😚</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😋</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😛</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😝</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😜</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤪</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤨</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🧐</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤓</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😎</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤩</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥳</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😏</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😒</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😞</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😔</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😟</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😕</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙁</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">☹️</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😣</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😖</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😫</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😩</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥺</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😢</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😭</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😤</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😠</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😡</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤬</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤯</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😳</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥵</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥶</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😱</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😨</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😰</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😥</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😓</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤗</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤔</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤭</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤫</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤥</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😶</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😐</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😑</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😬</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙄</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😯</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😦</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😧</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😮</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😲</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥱</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😴</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤤</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😪</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😵</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤐</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🥴</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤢</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤮</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤧</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">😷</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤒</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤕</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤑</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤠</div>
+                                </div>
+                            </div>
+                            <div class="emoji-category">
+                                <div class="emoji-category-title">Objects & Symbols</div>
+                                <div class="emoji-grid">
+                                    <div class="emoji" onclick="insertEmoji(this)">❤️</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">💕</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👍</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👎</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🔥</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">💯</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">✨</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🌟</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🎉</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🙏</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👏</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">🤝</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">💪</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👀</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">👋</div>
+                                    <div class="emoji" onclick="insertEmoji(this)">✌️</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="profile-summary">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Your Profile"
+                        class="profile-avatar">
+                    <div class="profile-info">
+                        <a href="#" class="profile-username">yourusername</a>
+                        <div class="profile-name">Your Name</div>
+                    </div>
+                    <div class="switch" onclick="logout()">Logout</div>
+                </div>
+
+                <div class="suggestions">
+                    <div class="suggestions-header">
+                        <div class="suggestions-title">Suggestions For You</div>
+                        <a href="#" class="see-all">See All</a>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="lisa_k"
+                            class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <a href="#" class="suggestion-username">lisa_k</a>
+                            <div class="suggestion-text">Suggested for you</div>
+                        </div>
+                        <div class="follow">Follow</div>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="david_l"
+                            class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <a href="#" class="suggestion-username">david_l</a>
+                            <div class="suggestion-text">Followed by johndoe</div>
+                        </div>
+                        <div class="follow">Follow</div>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="anna_b"
+                            class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <a href="#" class="suggestion-username">anna_b</a>
+                            <div class="suggestion-text">New to SocialConnect</div>
+                        </div>
+                        <div class="follow">Follow</div>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/men/48.jpg" alt="robert_m"
+                            class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <a href="#" class="suggestion-username">robert_m</a>
+                            <div class="suggestion-text">Followed by 2 of your friends</div>
+                        </div>
+                        <div class="follow">Follow</div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="footer-links">
+                        <a href="#">About</a>
+                        <a href="#">Help</a>
+                        <a href="#">Press</a>
+                        <a href="#">API</a>
+                        <a href="#">Jobs</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Locations</a>
+                        <a href="#">Language</a>
+                    </div>
+                    <div class="copyright">© 2023 SocialConnect</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="create-post-content">
+            <!-- Step 1: Select Image -->
+            <div class="create-post-step active" id="step1">
+                <div class="create-post-sidebar">
+                    <div class="create-post-header">
+                        <button class="modal-close" onclick="closeCreatePostModal()">✕</button>
+                        <div class="create-post-title">Create New Post</div>
+                        <div class="create-post-next" id="createPostNext" onclick="goToStep(2)">Next</div>
+                    </div>
+                    <div class="create-post-body">
+                        <i class="fas fa-images create-post-icon"></i>
+                        <div class="create-post-text">Upload photos and videos here</div>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;"
+                            onchange="handleImageUpload(event)">
+                        <button class="create-post-btn-large"
+                            onclick="document.getElementById('imageUpload').click()">Select from computer</button>
+                    </div>
+                </div>
+                <div class="image-preview-container">
+                    <img id="imagePreview" class="image-preview" alt="Preview" style="display: none;">
+                </div>
+            </div>
+            <!-- Step 2: Add Description -->
+            <div class="create-post-step" id="step2">
+                <div class="create-post-sidebar">
+                    <div class="create-post-header">
+                        <button class="modal-close" onclick="closeCreatePostModal()">✕</button>
+                        <div class="create-post-title">Create New Post</div>
+                        <div class="create-post-share" id="createPostShare" onclick="sharePost()">Share</div>
+                    </div>
+                    <div class="user-info">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Your Profile"
+                            class="user-avatar">
+                        <div class="user-username">yourusername</div>
+                    </div>
+                    <div class="caption-container">
+                        <textarea class="caption-input" id="captionInput" placeholder="Write a caption..."
+                            onkeyup="toggleShareButton()"></textarea>
+                    </div>
+                </div>
+                <div class="image-preview-container">
+                    <img id="imagePreviewStep2" class="image-preview" alt="Preview">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Post Modal -->
+    <div class="modal" id="editPostModal">
+        <div class="edit-post-modal-content">
+            <div class="edit-post-sidebar">
+                <div class="edit-post-header">
+                    <button class="modal-close" onclick="closeEditPostModal()">✕</button>
+                    <div class="edit-post-title">Edit Post</div>
+                    <div class="edit-post-save" id="editPostSave" onclick="savePostEdit()">Save</div>
+                </div>
+                <div class="user-info">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Your Profile" class="user-avatar">
+                    <div class="user-username">yourusername</div>
+                </div>
+                <div class="edit-post-body">
+                    <img id="editImagePreview" class="edit-image-preview" alt="Preview">
+                    <textarea class="edit-caption-input" id="editCaptionInput"
+                        placeholder="Write a caption..."></textarea>
+                </div>
+            </div>
+            <div class="image-preview-container">
+                <img id="editImagePreviewLarge" class="image-preview" alt="Preview">
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="share-modal-content">
+            <div class="modal-header">
+                <h3>Share Post</h3>
+                <button class="modal-close" onclick="closeShareModal()">✕</button>
+            </div>
+            <div class="modal-options">
+                <div class="modal-option" onclick="shareTo('message')">
+                    <i class="fab fa-facebook-messenger" style="color: #0095f6;"></i>
+                    <span>Send via Direct Message</span>
+                </div>
+                <div class="modal-option" onclick="shareTo('facebook')">
+                    <i class="fab fa-facebook" style="color: #1877f2;"></i>
+                    <span>Share to Facebook</span>
+                </div>
+                <div class="modal-option" onclick="shareTo('twitter')">
+                    <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+                    <span>Share to Twitter</span>
+                </div>
+                <div class="modal-option" onclick="shareTo('whatsapp')">
+                    <i class="fab fa-whatsapp" style="color: #25d366;"></i>
+                    <span>Share to WhatsApp</span>
+                </div>
+                <div class="copy-link">
+                    <input type="text" id="postLink" value="https://socialconnect.com/p/1" readonly>
+                    <button onclick="copyLink()">Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal" id="messageModal">
+        <div class="message-modal-content">
+            <!-- Message Sidebar -->
+            <div class="message-sidebar">
+                <div class="message-header">
+                    <div class="message-title">Messages</div>
+                    <button class="new-message-btn" onclick="openNewMessageModal()">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="message-search">
+                    <input type="text" placeholder="Search" id="messageSearch">
+                </div>
+                <div class="conversation-list" id="conversationList">
+                    <!-- Conversations will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Message Content -->
+            <div class="message-content">
+                <div class="message-chat-header" id="chatHeader" style="display: none;">
+                    <img src alt="User Avatar" class="conversation-avatar" id="chatUserAvatar">
+                    <div class="message-chat-user" id="chatUserName">User Name</div>
+                    <div class="message-chat-actions">
+                        <i class="fas fa-phone-alt"></i>
+                        <i class="fas fa-video"></i>
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                </div>
+
+                <div class="message-chat-area" id="messageChatArea">
+                    <div class="no-conversation" id="noConversation">
+                        <i class="fas fa-comments no-conversation-icon"></i>
+                        <div class="no-conversation-text">Your Messages</div>
+                        <div class="no-conversation-subtext">Send private messages to a friend or group.</div>
+                        <button class="create-post-btn-large" onclick="openNewMessageModal()">Send Message</button>
+                    </div>
+                </div>
+
+                <div class="message-input-area" id="messageInputArea" style="display: none;">
+                    <input type="text" class="message-input" placeholder="Message..." id="messageInput">
+                    <button class="message-send-btn" onclick="sendMessageInModal()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Message Modal -->
+    <div class="modal" id="newMessageModal">
+        <div class="share-modal-content">
+            <div class="modal-header">
+                <h3>New Message</h3>
+                <button class="modal-close" onclick="closeNewMessageModal()">✕</button>
+            </div>
+            <div class="message-search" style="border: none; padding: 16px;">
+                <input type="text" placeholder="Search..." id="newMessageSearch">
+            </div>
+            <div class="modal-options" id="newMessageUsers">
+                <!-- Users will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Preview Modal -->
+    <div class="modal" id="storyPreviewModal">
+        <div class="share-modal-content story-preview-content">
+            <div class="modal-header">
+                <h3>Preview Story</h3>
+                <button class="modal-close" onclick="closeStoryPreview()">x</button>
+            </div>
+            <div class="story-preview-body">
+                <div class="story-preview-frame" id="storyPreviewFrame">
+                    <img id="storyPreviewImage" alt="Story preview">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <div style="display: flex; gap: 10px;">
+                    <button class="secondary" onclick="closeStoryPreview()">Close</button>
+                    <button class="secondary" id="storyUpdateButton" onclick="triggerStoryReplace()"
+                        style="display: none;">Update</button>
+                    <button class="danger" id="storyDeleteButton" onclick="deleteCurrentStory()"
+                        style="display: none;">Delete</button>
+                </div>
+                <button class="primary" id="storyConfirmButton" onclick="confirmStoryUpload()">Add to Story</button>
+            </div>
+        </div>
+    </div>
+    <input type="file" id="storyReplaceInput" accept="image/*" style="display: none;">
+
+    <script>
+        // Global data storage
+        const postsData = {
+            '1': {
+                likes: 1234,
+                comments: 24,
+                liked: false,
+                caption: "Beautiful sunset at the beach! #sunset #beach #vacation",
+                image: "https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                author: "johndoe",
+                authorId: "user2",
+                timestamp: 2 // hours ago
+            },
+            '2': {
+                likes: 2100,
+                comments: 342,
+                liked: false,
+                caption: "My morning routine ✨ #morning #routine #selfcare",
+                image: "https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+                author: "sarah_m",
+                authorId: "user3",
+                timestamp: 5 // hours ago
+            }
+        };
+
+        // Message data
+        const conversations = [
+            {
+                id: 1,
+                user: {
+                    name: "Sarah Miller",
+                    avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                    online: true
+                },
+                messages: [
+                    { text: "Hey! How are you?", time: "10:30 AM", sent: false },
+                    { text: "I'm good, thanks! Just finished my morning run", time: "10:32 AM", sent: true },
+                    { text: "That's awesome! Want to grab coffee later?", time: "10:33 AM", sent: false }
+                ],
+                unread: 0
+            },
+            {
+                id: 2,
+                user: {
+                    name: "Mike Chen",
+                    avatar: "https://randomuser.me/api/portraits/men/22.jpg",
+                    online: false
+                },
+                messages: [
+                    { text: "Did you see the new update?", time: "Yesterday", sent: true },
+                    { text: "Yes, it looks amazing!", time: "Yesterday", sent: false }
+                ],
+                unread: 1
+            },
+            {
+                id: 3,
+                user: {
+                    name: "Alex Johnson",
+                    avatar: "https://randomuser.me/api/portraits/men/33.jpg",
+                    online: true
+                },
+                messages: [
+                    { text: "Meeting at 3 PM today", time: "2 days ago", sent: false }
+                ],
+                unread: 0
+            }
+        ];
+
+        // Available users for new messages
+        const availableUsers = [
+            { id: 1, name: "Sarah Miller", avatar: "https://randomuser.me/api/portraits/women/44.jpg" },
+            { id: 2, name: "Mike Chen", avatar: "https://randomuser.me/api/portraits/men/22.jpg" },
+            { id: 3, name: "Alex Johnson", avatar: "https://randomuser.me/api/portraits/men/33.jpg" },
+            { id: 4, name: "Emma Davis", avatar: "https://randomuser.me/api/portraits/women/68.jpg" },
+            { id: 5, name: "David Wilson", avatar: "https://randomuser.me/api/portraits/men/75.jpg" }
+        ];
+
+        // Create post variables
+        let currentStep = 1;
+        let uploadedImage = null;
+        let postCaption = '';
+        let currentConversationId = null;
+        let currentEditingPostId = null;
+        let pendingStoryImage = null;
+        let userStories = [];
+        let storyPlaybackTimer = null;
+        let storyPlaybackIndex = 0;
+        let previewStoryIndex = null;
+        let storyProgressRAF = null;
+        const STORY_DURATION = 3000; // milliseconds per story
+
+        // Authentication functions
+        function getCurrentUser() {
+            const userData = localStorage.getItem('scCurrentUser');
+            return userData ? JSON.parse(userData) : null;
+        }
+
+        function canUserEditPost(postAuthorId) {
+            const currentUser = getCurrentUser();
+            return currentUser && currentUser.id === postAuthorId;
+        }
+
+        function checkAuthentication() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        function loadUserStories() {
+            try {
+                const stored = localStorage.getItem('userStoryImages');
+                userStories = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                console.warn('Unable to load stored stories', e);
+                userStories = [];
+            }
+        }
+
+        function saveUserStories() {
+            try {
+                localStorage.setItem('userStoryImages', JSON.stringify(userStories));
+            } catch (e) {
+                console.warn('Unable to store stories', e);
+            }
+        }
+
+        function showStoryPreview(imageSrc, options = {}) {
+            const { allowConfirm = true, showManage = false, storyIndex = null } = options;
+            const previewImg = document.getElementById('storyPreviewImage');
+            const previewModal = document.getElementById('storyPreviewModal');
+            const confirmButton = document.getElementById('storyConfirmButton');
+            const updateButton = document.getElementById('storyUpdateButton');
+            const deleteButton = document.getElementById('storyDeleteButton');
+
+            if (!imageSrc) return;
+            previewStoryIndex = showManage ? storyIndex : null;
+
+            if (previewImg) {
+                previewImg.src = imageSrc;
+            }
+            if (confirmButton) {
+                confirmButton.style.display = allowConfirm ? 'inline-block' : 'none';
+            }
+            if (updateButton) {
+                updateButton.style.display = showManage ? 'inline-block' : 'none';
+            }
+            if (deleteButton) {
+                deleteButton.style.display = showManage ? 'inline-block' : 'none';
+            }
+            if (previewModal) {
+                previewModal.style.display = 'flex';
+            }
+        }
+
+        function renderUserStories() {
+            const yourStoryImage = document.getElementById('yourStoryImage');
+            const storyCountBadge = document.getElementById('storyCountBadge');
+            if (!yourStoryImage) return;
+
+            // Clean up any older multi-bubbles
+            document.querySelectorAll('.user-generated-story').forEach(node => node.remove());
+
+            const latest = userStories[userStories.length - 1];
+            if (latest) {
+                yourStoryImage.src = latest;
+            }
+
+            if (storyCountBadge) {
+                if (userStories.length > 1) {
+                    storyCountBadge.style.display = 'block';
+                    storyCountBadge.textContent = userStories.length;
+                } else {
+                    storyCountBadge.style.display = 'none';
+                }
+            }
+        }
+
+        function applyLoggedInUser() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) return;
+
+            const profileUsername = document.querySelector('.profile-username');
+            const profileName = document.querySelector('.profile-name');
+            const storyLabel = document.querySelector('#yourStoryTile .story-username');
+            const userAvatar = document.querySelector('.profile-avatar');
+            const postAvatars = document.querySelectorAll('.user-avatar');
+
+            if (profileUsername) profileUsername.textContent = currentUser.username;
+            if (profileName) profileName.textContent = currentUser.name;
+            if (storyLabel) storyLabel.textContent = `${currentUser.username}'s Story`;
+            if (userAvatar) userAvatar.src = currentUser.avatar;
+
+            // Update all user avatars in modals
+            postAvatars.forEach(avatar => {
+                avatar.src = currentUser.avatar;
+            });
+        }
+
+        function applyStoryImage(imageSrc) {
+            const yourStoryImage = document.getElementById('yourStoryImage');
+
+            if (yourStoryImage) {
+                yourStoryImage.src = imageSrc;
+            }
+
+            userStories.push(imageSrc);
+            renderUserStories();
+        }
+
+        // Story upload helpers
+        function triggerStoryUpload() {
+            if (!checkAuthentication()) return;
+            const input = document.getElementById('storyUploadInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handleStoryUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                pendingStoryImage = e.target.result;
+                showStoryPreview(pendingStoryImage, { allowConfirm: true, showManage: false });
+                event.target.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function confirmStoryUpload() {
+            if (!pendingStoryImage) return;
+
+            applyStoryImage(pendingStoryImage);
+            saveUserStories();
+
+            pendingStoryImage = null;
+            closeStoryPreview();
+            alert('Story uploaded successfully!');
+        }
+
+        function closeStoryPreview() {
+            const previewModal = document.getElementById('storyPreviewModal');
+            if (storyPlaybackTimer) {
+                clearTimeout(storyPlaybackTimer);
+                storyPlaybackTimer = null;
+            }
+            if (storyProgressRAF) {
+                cancelAnimationFrame(storyProgressRAF);
+                storyProgressRAF = null;
+            }
+            const frame = document.getElementById('storyPreviewFrame');
+            if (frame) {
+                frame.style.setProperty('--story-progress', '0deg');
+            }
+            if (previewModal) previewModal.style.display = 'none';
+            pendingStoryImage = null;
+            previewStoryIndex = null;
+        }
+
+        function triggerStoryReplace() {
+            const replaceInput = document.getElementById('storyReplaceInput');
+            if (!replaceInput || previewStoryIndex === null) return;
+            if (storyPlaybackTimer) {
+                clearTimeout(storyPlaybackTimer);
+                storyPlaybackTimer = null;
+            }
+            if (storyProgressRAF) {
+                cancelAnimationFrame(storyProgressRAF);
+                storyProgressRAF = null;
+            }
+            replaceInput.value = '';
+            replaceInput.click();
+        }
+
+        function handleStoryReplace(event) {
+            const file = event.target.files[0];
+            if (!file || previewStoryIndex === null) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                userStories[previewStoryIndex] = e.target.result;
+                saveUserStories();
+                renderUserStories();
+                showStoryPreview(userStories[previewStoryIndex], { allowConfirm: false, showManage: true, storyIndex: previewStoryIndex });
+                startStoryPlayback();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteCurrentStory() {
+            if (previewStoryIndex === null || !userStories.length) return;
+            userStories.splice(previewStoryIndex, 1);
+            saveUserStories();
+            renderUserStories();
+
+            if (!userStories.length) {
+                closeStoryPreview();
+                return;
+            }
+
+            if (previewStoryIndex >= userStories.length) {
+                previewStoryIndex = userStories.length - 1;
+            }
+            storyPlaybackIndex = previewStoryIndex;
+            showStoryPreview(userStories[previewStoryIndex], { allowConfirm: false, showManage: true, storyIndex: previewStoryIndex });
+            startStoryPlayback();
+        }
+
+        function openUserStories(startIndex = 0) {
+            if (!userStories.length) return;
+            storyPlaybackIndex = startIndex;
+            showStoryPreview(userStories[storyPlaybackIndex], { allowConfirm: false, showManage: true, storyIndex: storyPlaybackIndex });
+            startStoryPlayback();
+        }
+
+        function startStoryPlayback() {
+            if (!userStories.length) return;
+
+            if (storyPlaybackTimer) {
+                clearTimeout(storyPlaybackTimer);
+                storyPlaybackTimer = null;
+            }
+            if (storyProgressRAF) {
+                cancelAnimationFrame(storyProgressRAF);
+                storyProgressRAF = null;
+            }
+            startStoryProgressAnimation(STORY_DURATION);
+
+            storyPlaybackTimer = setTimeout(() => {
+                storyPlaybackIndex += 1;
+                if (storyPlaybackIndex >= userStories.length) {
+                    closeStoryPreview();
+                    return;
+                }
+                showStoryPreview(userStories[storyPlaybackIndex], { allowConfirm: false, showManage: true, storyIndex: storyPlaybackIndex });
+                startStoryPlayback();
+            }, STORY_DURATION);
+        }
+
+        function startStoryProgressAnimation(duration) {
+            const frame = document.getElementById('storyPreviewFrame');
+            if (!frame) return;
+
+            const start = performance.now();
+
+            function step(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const degrees = Math.floor(progress * 360);
+                frame.style.setProperty('--story-progress', `${degrees}deg`);
+                if (progress < 1) {
+                    storyProgressRAF = requestAnimationFrame(step);
+                } else {
+                    storyProgressRAF = null;
+                }
+            }
+
+            frame.style.setProperty('--story-progress', '0deg');
+            storyProgressRAF = requestAnimationFrame(step);
+        }
+
+        // Initialize with some sample posts
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!checkAuthentication()) return;
+
+            const postsContainer = document.getElementById('home-posts-container');
+            const storyUploadInput = document.getElementById('storyUploadInput');
+            const storyReplaceInput = document.getElementById('storyReplaceInput');
+            const yourStoryTile = document.getElementById('yourStoryTile');
+
+            renderConversations();
+            applyLoggedInUser();
+            renderPostsWithOwnership();
+
+            // Load stored story if available
+            loadUserStories();
+            if (userStories.length) {
+                const latest = userStories[userStories.length - 1];
+                if (latest) {
+                    const yourStoryImage = document.getElementById('yourStoryImage');
+                    if (yourStoryImage) yourStoryImage.src = latest;
+                }
+                renderUserStories();
+            }
+
+            if (storyUploadInput) {
+                storyUploadInput.addEventListener('change', handleStoryUpload);
+            }
+            if (storyReplaceInput) {
+                storyReplaceInput.addEventListener('change', handleStoryReplace);
+            }
+            if (yourStoryTile) {
+                yourStoryTile.addEventListener('click', function () {
+                    if (userStories.length) {
+                        pendingStoryImage = null;
+                        openUserStories(0);
+                    } else {
+                        const currentImg = document.getElementById('yourStoryImage');
+                        const src = currentImg ? currentImg.src : null;
+                        pendingStoryImage = null;
+                        showStoryPreview(src, { allowConfirm: false, showManage: false });
+                    }
+                });
+            }
+
+            // Close post options when clicking elsewhere
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.post-options')) {
+                    document.querySelectorAll('.post-options-menu').forEach(menu => {
+                        menu.classList.remove('active');
+                    });
+                }
+
+                // Close emoji picker when clicking elsewhere
+                if (!event.target.closest('.emoji-picker') && !event.target.closest('.emoji-button')) {
+                    document.querySelectorAll('.emoji-picker').forEach(picker => {
+                        picker.classList.remove('active');
+                    });
+                }
+            });
+        });
+
+        function renderPostsWithOwnership() {
+            const posts = document.querySelectorAll('.post');
+            const currentUser = getCurrentUser();
+
+            posts.forEach(post => {
+                const postId = post.dataset.postId;
+                const postData = postsData[postId];
+                const optionsMenu = post.querySelector('.post-options-menu');
+
+                if (postData && optionsMenu) {
+                    const canEdit = canUserEditPost(postData.authorId);
+
+                    // Show/hide edit/delete options based on ownership
+                    const editOption = optionsMenu.querySelector('.post-option:not(.delete)');
+                    const deleteOption = optionsMenu.querySelector('.post-option.delete');
+
+                    if (editOption) editOption.style.display = canEdit ? 'flex' : 'none';
+                    if (deleteOption) deleteOption.style.display = canEdit ? 'flex' : 'none';
+
+                    // If no options available, hide the options menu entirely
+                    if (!canEdit) {
+                        const optionsIcon = post.querySelector('.post-options i');
+                        if (optionsIcon) optionsIcon.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Toggle post options menu
+        function togglePostOptions(element) {
+            const menu = element.nextElementSibling;
+            const allMenus = document.querySelectorAll('.post-options-menu');
+
+            allMenus.forEach(m => {
+                if (m !== menu) {
+                    m.classList.remove('active');
+                }
+            });
+
+            menu.classList.toggle('active');
+        }
+
+        // Edit post function
+        function editPost(postId) {
+            if (!checkAuthentication()) return;
+
+            const postData = postsData[postId];
+
+            if (!postData || !canUserEditPost(postData.authorId)) {
+                alert('You can only edit your own posts');
+                return;
+            }
+
+            currentEditingPostId = postId;
+
+            if (postData) {
+                document.getElementById('editCaptionInput').value = postData.caption;
+                document.getElementById('editImagePreview').src = postData.image;
+                document.getElementById('editImagePreviewLarge').src = postData.image;
+
+                const modal = document.getElementById('editPostModal');
+                modal.style.display = 'flex';
+            }
+
+            // Close the options menu
+            document.querySelectorAll('.post-options-menu').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        }
+
+        // Save post edit
+        function savePostEdit() {
+            if (!currentEditingPostId) return;
+
+            const newCaption = document.getElementById('editCaptionInput').value.trim();
+            if (newCaption) {
+                postsData[currentEditingPostId].caption = newCaption;
+
+                // Update the post in the DOM
+                const postElement = document.querySelector(`.post[data-post-id="${currentEditingPostId}"]`);
+                if (postElement) {
+                    const captionElement = postElement.querySelector('.post-caption');
+                    captionElement.innerHTML = `<a href="#" class="post-username">${postElement.querySelector('.post-username').textContent}</a> ${newCaption}`;
+                }
+
+                closeEditPostModal();
+                alert('Post updated successfully!');
+            }
+        }
+
+        // Close edit post modal
+        function closeEditPostModal() {
+            const modal = document.getElementById('editPostModal');
+            modal.style.display = 'none';
+            currentEditingPostId = null;
+        }
+
+        // Delete post function
+        function deletePost(postId) {
+            if (!checkAuthentication()) return;
+
+            const postData = postsData[postId];
+
+            if (!postData || !canUserEditPost(postData.authorId)) {
+                alert('You can only delete your own posts');
+                return;
+            }
+
+            if (confirm('Are you sure you want to delete this post? This action cannot be undone.')) {
+                // Remove from data
+                delete postsData[postId];
+
+                // Remove from DOM
+                const postElement = document.querySelector(`.post[data-post-id="${postId}"]`);
+                if (postElement) {
+                    postElement.remove();
+                }
+
+                alert('Post deleted successfully!');
+            }
+
+            // Close the options menu
+            document.querySelectorAll('.post-options-menu').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        }
+
+        // Toggle like button for regular posts
+        function toggleLike(element) {
+            if (!checkAuthentication()) return;
+
+            const post = element.closest('.post');
+            const postId = post.dataset.postId;
+            const likeCount = post.querySelector('.like-count');
+
+            if (!postsData[postId]) {
+                postsData[postId] = { likes: 0, comments: 0, liked: false };
+            }
+
+            if (postsData[postId].liked) {
+                postsData[postId].likes--;
+                element.classList.remove('fas', 'liked');
+                element.classList.add('far');
+            } else {
+                postsData[postId].likes++;
+                element.classList.remove('far');
+                element.classList.add('fas', 'liked');
+
+                element.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 300);
+            }
+
+            postsData[postId].liked = !postsData[postId].liked;
+            likeCount.textContent = formatNumber(postsData[postId].likes);
+        }
+
+        // Format large numbers with commas
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // Enable/disable comment button based on input
+        function toggleCommentButton(input) {
+            const button = input.parentElement.querySelector('.post-comment-btn');
+            if (input.value.trim() !== '') {
+                button.disabled = false;
+                button.classList.add('active');
+            } else {
+                button.disabled = true;
+                button.classList.remove('active');
+            }
+        }
+
+        // Enable/disable share button based on caption input
+        function toggleShareButton() {
+            const captionInput = document.getElementById('captionInput');
+            const shareButton = document.getElementById('createPostShare');
+
+            if (captionInput.value.trim() !== '') {
+                shareButton.classList.add('active');
+            } else {
+                shareButton.classList.remove('active');
+            }
+        }
+
+        // Focus on comment input when comment icon is clicked
+        function focusComment(element) {
+            const post = element.closest('.post');
+            const commentInput = post.querySelector('.post-add-comment input');
+            commentInput.focus();
+        }
+
+        // Add a new comment to a post
+        function addComment(button) {
+            if (!checkAuthentication()) return;
+
+            const post = button.closest('.post');
+            const commentInput = post.querySelector('.post-add-comment input');
+            const commentsContainer = post.querySelector('.post-comments');
+            const commentCount = post.querySelector('.comment-count');
+            const postId = post.dataset.postId;
+            const currentUser = getCurrentUser();
+
+            if (!postsData[postId]) {
+                postsData[postId] = { likes: 0, comments: 0, liked: false };
+            }
+
+            if (commentInput.value.trim() === '') return;
+
+            const newComment = document.createElement('div');
+            newComment.className = 'comment';
+            newComment.innerHTML = `
+                <span class="comment-username">${currentUser.username}</span>
+                <span class="comment-text">${commentInput.value}</span>
+            `;
+
+            const viewComments = commentsContainer.querySelector('.view-comments');
+            commentsContainer.insertBefore(newComment, viewComments);
+
+            postsData[postId].comments++;
+            commentCount.textContent = postsData[postId].comments;
+
+            commentInput.value = '';
+            button.disabled = true;
+            button.classList.remove('active');
+        }
+
+        // Search comments function
+        function searchComments(input) {
+            const post = input.closest('.post');
+            const commentsContainer = post.querySelector('.post-comments');
+            const comments = commentsContainer.querySelectorAll('.comment');
+            const searchTerm = input.value.toLowerCase();
+
+            comments.forEach(comment => {
+                const commentText = comment.querySelector('.comment-text').textContent.toLowerCase();
+                if (commentText.includes(searchTerm)) {
+                    comment.style.display = 'flex';
+                } else {
+                    comment.style.display = 'none';
+                }
+            });
+        }
+
+        // Sort comments function
+        function sortComments(select) {
+            const post = select.closest('.post');
+            const commentsContainer = post.querySelector('.post-comments');
+            const comments = Array.from(commentsContainer.querySelectorAll('.comment'));
+            const sortBy = select.value;
+
+            // Remove existing comments (except the "view all comments" element)
+            const viewComments = commentsContainer.querySelector('.view-comments');
+            comments.forEach(comment => comment.remove());
+
+            // Sort comments based on selected option
+            if (sortBy === 'newest') {
+                // Newest first (default order)
+                comments.reverse();
+            } else if (sortBy === 'oldest') {
+                // Oldest first (reverse of default)
+                // No change needed as we're already in oldest to newest
+            } else if (sortBy === 'likes') {
+                // Sort by likes (not implemented in this example)
+                // This would require storing likes for each comment
+                // For now, just keep the default order
+            }
+
+            // Add sorted comments back to container
+            comments.forEach(comment => {
+                commentsContainer.insertBefore(comment, viewComments);
+            });
+        }
+
+        // Toggle emoji picker
+        // Fix for emoji picker toggle function
+        function toggleEmojiPicker(button) {
+            const emojiPicker = button.nextElementSibling.nextElementSibling;
+            const allPickers = document.querySelectorAll('.emoji-picker');
+
+            // Close all other pickers
+            allPickers.forEach(picker => {
+                if (picker !== emojiPicker) {
+                    picker.classList.remove('active');
+                }
+            });
+
+            // Toggle current picker
+            emojiPicker.classList.toggle('active');
+        }
+
+        // Fix for emoji insertion
+        // Fix for emoji picker toggle function
+function toggleEmojiPicker(button) {
+    const emojiPicker = button.nextElementSibling.nextElementSibling;
+    const allPickers = document.querySelectorAll('.emoji-picker');
+    
+    // Close all other pickers
+    allPickers.forEach(picker => {
+        if (picker !== emojiPicker) {
+            picker.classList.remove('active');
+        }
+    });
+    
+    // Toggle current picker
+    emojiPicker.classList.toggle('active');
+    
+    // Prevent the click from bubbling up to document
+    event.stopPropagation();
+}
+
+// Fix for emoji insertion
+function insertEmoji(emojiElement) {
+    const emoji = emojiElement.textContent;
+    const emojiPicker = emojiElement.closest('.emoji-picker');
+    const commentInput = emojiPicker.previousElementSibling.previousElementSibling;
+    
+    // Insert emoji at cursor position
+    const cursorPos = commentInput.selectionStart;
+    const currentValue = commentInput.value;
+    commentInput.value = currentValue.substring(0, cursorPos) + emoji + currentValue.substring(cursorPos);
+    
+    // Move cursor after inserted emoji
+    commentInput.selectionStart = commentInput.selectionEnd = cursorPos + emoji.length;
+    commentInput.focus();
+    
+    // Enable the post button if text is present
+    toggleCommentButton(commentInput);
+    
+    // Close the emoji picker after selection
+    emojiPicker.classList.remove('active');
+}
+
+// Enhanced click event listener to handle emoji picker properly
+document.addEventListener('click', function(event) {
+    // Close post options when clicking elsewhere
+    if (!event.target.closest('.post-options')) {
+        document.querySelectorAll('.post-options-menu').forEach(menu => {
+            menu.classList.remove('active');
+        });
+    }
+    
+    // Close emoji picker when clicking outside
+    if (!event.target.closest('.emoji-picker') && !event.target.closest('.emoji-button')) {
+        document.querySelectorAll('.emoji-picker').forEach(picker => {
+            picker.classList.remove('active');
+        });
+    }
+});
+
+// Add this to prevent emoji picker from closing when clicking inside it
+document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('click', function(event) {
+        if (event.target.closest('.emoji-picker')) {
+            event.stopPropagation();
+        }
+    });
+});
+        // Insert emoji into comment input
+        function insertEmoji(emojiElement) {
+            const emoji = emojiElement.textContent;
+            const emojiPicker = emojiElement.closest('.emoji-picker');
+            const commentInput = emojiPicker.previousElementSibling;
+
+            commentInput.value += emoji;
+            commentInput.focus();
+
+            // Enable the post button if text is present
+            toggleCommentButton(commentInput);
+        }
+
+        // Search posts function
+        function searchPosts() {
+            const searchInput = document.getElementById('postsSearch');
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const posts = document.querySelectorAll('.post');
+            let hasResults = false;
+
+            posts.forEach(post => {
+                const username = post.dataset.username.toLowerCase();
+                const caption = post.querySelector('.post-caption').textContent.toLowerCase();
+
+                if (username.includes(searchTerm) || caption.includes(searchTerm)) {
+                    post.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+
+            // Show no results message if needed
+            const noResults = document.getElementById('noResults');
+            if (!hasResults && searchTerm !== '') {
+                if (!noResults) {
+                    const noResultsElement = document.createElement('div');
+                    noResultsElement.id = 'noResults';
+                    noResultsElement.className = 'no-results';
+                    noResultsElement.innerHTML = `
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 16px;"></i>
+                        <h3>No posts found</h3>
+                        <p>Try searching with different keywords</p>
+                    `;
+                    document.querySelector('.posts').appendChild(noResultsElement);
+                }
+            } else if (noResults) {
+                noResults.remove();
+            }
+        }
+
+        // Sort posts function
+        function sortPosts() {
+            const sortSelect = document.getElementById('postsSort');
+            const sortBy = sortSelect.value;
+            const postsContainer = document.querySelector('.posts');
+            const posts = Array.from(document.querySelectorAll('.post'));
+            const stories = document.querySelector('.stories');
+            const postsControls = document.querySelector('.posts-controls');
+
+            // Remove all posts from container
+            posts.forEach(post => post.remove());
+
+            // Sort posts based on selected option
+            if (sortBy === 'newest') {
+                // Newest first (default order)
+                posts.sort((a, b) => {
+                    return parseInt(a.dataset.timestamp) - parseInt(b.dataset.timestamp);
+                });
+            } else if (sortBy === 'oldest') {
+                // Oldest first
+                posts.sort((a, b) => {
+                    return parseInt(b.dataset.timestamp) - parseInt(a.dataset.timestamp);
+                });
+            } else if (sortBy === 'popular') {
+                // Most popular (by likes)
+                posts.sort((a, b) => {
+                    return parseInt(b.dataset.likes) - parseInt(a.dataset.likes);
+                });
+            } else if (sortBy === 'username') {
+                // By username
+                posts.sort((a, b) => {
+                    return a.dataset.username.localeCompare(b.dataset.username);
+                });
+            }
+
+            // Add sorted posts back to container
+            posts.forEach(post => {
+                postsContainer.insertBefore(post, postsContainer.querySelector('#home-posts-container'));
+            });
+
+            // Ensure controls and stories stay at the top
+            if (stories) {
+                postsContainer.insertBefore(stories, postsContainer.firstChild);
+            }
+            if (postsControls) {
+                postsContainer.insertBefore(postsControls, postsContainer.firstChild);
+            }
+        }
+
+        // Share modal functions
+        let currentPostId = null;
+
+        function openShareModal(postId) {
+            currentPostId = postId;
+            const modal = document.getElementById('shareModal');
+            const postLink = document.getElementById('postLink');
+            postLink.value = `https://socialconnect.com/p/${postId}`;
+            modal.style.display = 'flex';
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('shareModal');
+            modal.style.display = 'none';
+        }
+
+        function shareTo(platform) {
+            const message = `Check out this post on SocialConnect! https://socialconnect.com/p/${currentPostId}`;
+
+            switch (platform) {
+                case 'message':
+                    alert('Post shared via Direct Message!');
+                    break;
+                case 'facebook':
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(message)}`, '_blank');
+                    break;
+                case 'twitter':
+                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`, '_blank');
+                    break;
+                case 'whatsapp':
+                    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+                    break;
+            }
+
+            closeShareModal();
+        }
+
+        function copyLink() {
+            const postLink = document.getElementById('postLink');
+            postLink.select();
+            document.execCommand('copy');
+            alert('Link copied to clipboard!');
+        }
+
+        // Create Post Modal Functions
+        function openCreatePostModal() {
+            if (!checkAuthentication()) return;
+            const modal = document.getElementById('createPostModal');
+            modal.style.display = 'flex';
+            resetCreatePostModal();
+        }
+
+        function closeCreatePostModal() {
+            const modal = document.getElementById('createPostModal');
+            modal.style.display = 'none';
+        }
+
+        function resetCreatePostModal() {
+            currentStep = 1;
+            uploadedImage = null;
+            postCaption = '';
+
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('createPostNext').classList.remove('active');
+            document.getElementById('createPostShare').classList.remove('active');
+            document.getElementById('captionInput').value = '';
+
+            goToStep(1);
+        }
+
+        function goToStep(step) {
+            document.querySelectorAll('.create-post-step').forEach(stepEl => {
+                stepEl.classList.remove('active');
+            });
+
+            document.getElementById(`step${step}`).classList.add('active');
+            currentStep = step;
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    uploadedImage = e.target.result;
+                    document.getElementById('imagePreview').src = uploadedImage;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('imagePreviewStep2').src = uploadedImage;
+                    document.getElementById('createPostNext').classList.add('active');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Share Post Function
+        function sharePost() {
+            if (!checkAuthentication()) return;
+
+            const caption = document.getElementById('captionInput').value.trim();
+            const currentUser = getCurrentUser();
+
+            if (!uploadedImage) {
+                alert('Please select an image first');
+                return;
+            }
+
+            const postsContainer = document.getElementById('home-posts-container');
+            const newPostId = Date.now().toString();
+
+            const newPost = document.createElement('div');
+            newPost.className = 'post';
+            newPost.dataset.postId = newPostId;
+            newPost.dataset.username = currentUser.username;
+            newPost.dataset.likes = '0';
+            newPost.dataset.timestamp = '0'; // Just now
+
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <img src="${currentUser.avatar}" alt="Your Profile" class="post-avatar">
+                    <a href="#" class="post-username">${currentUser.username}</a>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h" onclick="togglePostOptions(this)"></i>
+                        <div class="post-options-menu">
+                            <div class="post-option" onclick="editPost('${newPostId}')">
+                                <i class="fas fa-edit"></i>
+                                <span>Edit Post</span>
+                            </div>
+                            <div class="post-option delete" onclick="deletePost('${newPostId}')">
+                                <i class="fas fa-trash"></i>
+                                <span>Delete Post</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <img src="${uploadedImage}" alt="Post Image" class="post-image">
+
+                <div class="post-actions">
+                    <div class="post-actions-left">
+                        <i class="far fa-heart" onclick="toggleLike(this)"></i>
+                        <i class="far fa-comment" onclick="focusComment(this)"></i>
+                        <i class="far fa-paper-plane" onclick="openShareModal('${newPostId}')"></i>
+                    </div>
+                    <i class="far fa-bookmark"></i>
+                </div>
+
+                <div class="post-likes"><span class="like-count">0</span> likes</div>
+
+                <div class="post-caption">
+                    <a href="#" class="post-username">${currentUser.username}</a>
+                    ${caption}
+                </div>
+                
+                <!-- Comment Controls -->
+                <div class="comment-controls">
+                    <div class="comment-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search comments..." onkeyup="searchComments(this)">
+                    </div>
+                    <div class="comment-sort">
+                        <span>Sort by:</span>
+                        <select onchange="sortComments(this)">
+                            <option value="newest">Newest</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="likes">Most Liked</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="post-comments">
+                    <div class="view-comments">View all <span class="comment-count">0</span> comments</div>
+                </div>
+
+                <div class="post-time">JUST NOW</div>
+
+                <div class="post-add-comment">
+                    <button class="emoji-button" onclick="toggleEmojiPicker(this)">😊</button>
+                    <input type="text" placeholder="Add a comment..." onkeyup="toggleCommentButton(this)">
+                    <button class="post-comment-btn" onclick="addComment(this)" disabled>Post</button>
+                    <div class="emoji-picker">
+                        <div class="emoji-category">
+                            <div class="emoji-category-title">Smileys & People</div>
+                            <div class="emoji-grid">
+                                <div class="emoji" onclick="insertEmoji(this)">😀</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😃</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😄</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😁</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😆</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😅</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😂</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤣</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😊</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😇</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🙂</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🙃</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😉</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😌</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😍</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥰</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😘</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😗</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😙</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😚</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😋</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😛</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😝</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😜</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤪</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤨</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🧐</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤓</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😎</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤩</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥳</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😏</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😒</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😞</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😔</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😟</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😕</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🙁</div>
+                                <div class="emoji" onclick="insertEmoji(this)">☹️</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😣</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😖</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😫</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😩</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥺</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😢</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😭</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😤</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😠</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😡</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤬</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤯</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😳</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥵</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥶</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😱</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😨</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😰</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😥</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😓</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤗</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤔</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤭</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤫</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤥</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😶</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😐</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😑</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😬</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🙄</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😯</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😦</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😧</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😮</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😲</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥱</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😴</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤤</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😪</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😵</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤐</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🥴</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤢</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤮</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤧</div>
+                                <div class="emoji" onclick="insertEmoji(this)">😷</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤒</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤕</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤑</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤠</div>
+                            </div>
+                        </div>
+                        <div class="emoji-category">
+                            <div class="emoji-category-title">Objects & Symbols</div>
+                            <div class="emoji-grid">
+                                <div class="emoji" onclick="insertEmoji(this)">❤️</div>
+                                <div class="emoji" onclick="insertEmoji(this)">💕</div>
+                                <div class="emoji" onclick="insertEmoji(this)">👍</div>
+                                <div class="emoji" onclick="insertEmoji(this)">👎</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🔥</div>
+                                <div class="emoji" onclick="insertEmoji(this)">💯</div>
+                                <div class="emoji" onclick="insertEmoji(this)">✨</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🌟</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🎉</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🙏</div>
+                                <div class="emoji" onclick="insertEmoji(this)">👏</div>
+                                <div class="emoji" onclick="insertEmoji(this)">🤝</div>
+                                <div class="emoji" onclick="insertEmoji(this)">💪</div>
+                                <div class="emoji" onclick="insertEmoji(this)">👀</div>
+                                <div class="emoji" onclick="insertEmoji(this)">👋</div>
+                                <div class="emoji" onclick="insertEmoji(this)">✌️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            postsContainer.prepend(newPost);
+
+            postsData[newPostId] = {
+                likes: 0,
+                comments: 0,
+                liked: false,
+                caption: caption,
+                image: uploadedImage,
+                author: currentUser.username,
+                authorId: currentUser.id,
+                timestamp: 0
+            };
+
+            closeCreatePostModal();
+            alert('Your post has been shared successfully!');
+        }
+
+        // Message Functions
+        function openMessageModal() {
+            if (!checkAuthentication()) return;
+            const modal = document.getElementById('messageModal');
+            modal.style.display = 'flex';
+            renderConversations();
+        }
+
+        function closeMessageModal() {
+            const modal = document.getElementById('messageModal');
+            modal.style.display = 'none';
+        }
+
+        function renderConversations() {
+            const conversationList = document.getElementById('conversationList');
+            conversationList.innerHTML = '';
+
+            conversations.forEach(conversation => {
+                const lastMessage = conversation.messages[conversation.messages.length - 1];
+                const conversationElement = document.createElement('div');
+                conversationElement.className = 'conversation';
+                conversationElement.setAttribute('data-conversation-id', conversation.id);
+                conversationElement.onclick = () => openConversation(conversation.id);
+
+                conversationElement.innerHTML = `
+                    <img src="${conversation.user.avatar}" alt="${conversation.user.name}" class="conversation-avatar">
+                    <div class="conversation-info">
+                        <div class="conversation-user">${conversation.user.name}</div>
+                        <div class="conversation-preview">${lastMessage.text}</div>
+                    </div>
+                    <div class="conversation-time">${lastMessage.time}</div>
+                `;
+
+                conversationList.appendChild(conversationElement);
+            });
+        }
+
+        function openConversation(conversationId) {
+            currentConversationId = conversationId;
+            const conversation = conversations.find(c => c.id === conversationId);
+
+            if (!conversation) return;
+
+            // Update chat header
+            document.getElementById('chatHeader').style.display = 'flex';
+            document.getElementById('chatUserAvatar').src = conversation.user.avatar;
+            document.getElementById('chatUserName').textContent = conversation.user.name;
+
+            // Show message input
+            document.getElementById('messageInputArea').style.display = 'flex';
+
+            // Hide no conversation message
+            document.getElementById('noConversation').style.display = 'none';
+
+            // Render messages with new chat style
+            const messageChatArea = document.getElementById('messageChatArea');
+            messageChatArea.innerHTML = '';
+
+            conversation.messages.forEach(message => {
+                const messageElement = document.createElement('div');
+                messageElement.className = `chat-msg ${message.sent ? 'me' : 'other'}`;
+                messageElement.innerHTML = `
+                    ${escapeHtml(message.text)}
+                    <div class="chat-msg-time">${message.time}</div>
+                `;
+                messageChatArea.appendChild(messageElement);
+            });
+
+            // Scroll to bottom
+            messageChatArea.scrollTop = messageChatArea.scrollHeight;
+
+            // Focus on message input
+            document.getElementById('messageInput').focus();
+        }
+
+        // Send message in modal
+        function sendMessageInModal() {
+            if (!checkAuthentication()) return;
+
+            const messageInput = document.getElementById('messageInput');
+            const messageText = messageInput.value.trim();
+
+            if (!messageText || !currentConversationId) return;
+
+            const conversation = conversations.find(c => c.id === currentConversationId);
+            if (!conversation) return;
+
+            // Add message to conversation
+            const now = new Date();
+            const timeString = `${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+            // Create sent message
+            const sentMessage = {
+                text: messageText,
+                time: timeString,
+                sent: true
+            };
+
+            conversation.messages.push(sentMessage);
+
+            // Add message to chat area
+            const messageChatArea = document.getElementById('messageChatArea');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'chat-msg me';
+            messageElement.innerHTML = `
+                ${escapeHtml(messageText)}
+                <div class="chat-msg-time">${timeString}</div>
+            `;
+            messageChatArea.appendChild(messageElement);
+
+            // Clear input
+            messageInput.value = '';
+
+            // Update conversation preview
+            updateConversationPreview(conversation.id, messageText, timeString);
+
+            // Scroll to bottom
+            messageChatArea.scrollTop = messageChatArea.scrollHeight;
+
+            // Simulate reply after 1-3 seconds
+            setTimeout(() => {
+                const replies = [
+                    "That's interesting!",
+                    "I see what you mean",
+                    "Tell me more about that",
+                    "Sounds good to me",
+                    "I agree with you",
+                    "Nice!",
+                    "Got it ✅",
+                    "Haha 😂",
+                    "Let's do it!",
+                    "Cool post 🔥",
+                    "That's awesome!",
+                    "Thanks for sharing!"
+                ];
+
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+
+                const replyMessage = {
+                    text: randomReply,
+                    time: `${now.getHours()}:${(now.getMinutes() + 1).toString().padStart(2, '0')}`,
+                    sent: false
+                };
+
+                conversation.messages.push(replyMessage);
+
+                // Add the reply to the chat
+                const replyElement = document.createElement('div');
+                replyElement.className = 'chat-msg other';
+                replyElement.innerHTML = `
+                    ${escapeHtml(randomReply)}
+                    <div class="chat-msg-time">${replyMessage.time}</div>
+                `;
+                messageChatArea.appendChild(replyElement);
+
+                // Update conversation preview
+                updateConversationPreview(conversation.id, randomReply, replyMessage.time);
+
+                // Scroll to bottom again
+                messageChatArea.scrollTop = messageChatArea.scrollHeight;
+            }, 1000 + Math.random() * 2000);
+        }
+
+        // Update conversation preview in sidebar
+        function updateConversationPreview(conversationId, lastMessage, time) {
+            const conversationElement = document.querySelector(`.conversation[data-conversation-id="${conversationId}"]`);
+            if (conversationElement) {
+                conversationElement.querySelector('.conversation-preview').textContent = lastMessage;
+                conversationElement.querySelector('.conversation-time').textContent = time;
+            }
+        }
+
+        // Safety: prevent HTML injection
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+            }[m]));
+        }
+
+        function openNewMessageModal() {
+            if (!checkAuthentication()) return;
+            const modal = document.getElementById('newMessageModal');
+            modal.style.display = 'flex';
+            renderAvailableUsers();
+        }
+
+        function closeNewMessageModal() {
+            const modal = document.getElementById('newMessageModal');
+            modal.style.display = 'none';
+        }
+
+        function logout() {
+            try {
+                localStorage.removeItem('scCurrentUser');
+                window.location.href = 'login.html';
+            } catch (e) {
+                console.warn('Unable to clear stored user', e);
+            }
+        }
+
+        function renderAvailableUsers() {
+            const usersContainer = document.getElementById('newMessageUsers');
+            usersContainer.innerHTML = '';
+
+            availableUsers.forEach(user => {
+                const userElement = document.createElement('div');
+                userElement.className = 'modal-option';
+                userElement.onclick = () => startNewConversation(user.id);
+
+                userElement.innerHTML = `
+                    <img src="${user.avatar}" alt="${user.name}" style="width: 44px; height: 44px; border-radius: 50%;">
+                    <span>${user.name}</span>
+                `;
+
+                usersContainer.appendChild(userElement);
+            });
+        }
+
+        function startNewConversation(userId) {
+            const user = availableUsers.find(u => u.id === userId);
+            if (!user) return;
+
+            // Check if conversation already exists
+            let conversation = conversations.find(c => c.user.name === user.name);
+
+            if (!conversation) {
+                // Create new conversation
+                conversation = {
+                    id: conversations.length + 1,
+                    user: {
+                        name: user.name,
+                        avatar: user.avatar,
+                        online: true
+                    },
+                    messages: [
+                        { text: `Hey there! I'm ${user.name.split(' ')[0]} 👋`, time: "Just now", sent: false }
+                    ],
+                    unread: 0
+                };
+                conversations.push(conversation);
+            }
+
+            closeNewMessageModal();
+            closeMessageModal();
+            openMessageModal();
+            openConversation(conversation.id);
+        }
+
+        // Event Listeners
+        document.getElementById('messageIcon').addEventListener('click', openMessageModal);
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const shareModal = document.getElementById('shareModal');
+            const createPostModal = document.getElementById('createPostModal');
+            const messageModal = document.getElementById('messageModal');
+            const newMessageModal = document.getElementById('newMessageModal');
+            const storyPreviewModal = document.getElementById('storyPreviewModal');
+            const editPostModal = document.getElementById('editPostModal');
+
+            if (event.target === shareModal) {
+                closeShareModal();
+            }
+            if (event.target === createPostModal) {
+                closeCreatePostModal();
+            }
+            if (event.target === messageModal) {
+                closeMessageModal();
+            }
+            if (event.target === newMessageModal) {
+                closeNewMessageModal();
+            }
+            if (event.target === storyPreviewModal) {
+                closeStoryPreview();
+            }
+            if (event.target === editPostModal) {
+                closeEditPostModal();
+            }
+        }
+
+        // Send message on Enter key in modal
+        document.getElementById('messageInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessageInModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

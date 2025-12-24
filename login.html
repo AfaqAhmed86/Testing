@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body {
+            background: radial-gradient(circle at 20% 20%, #eef5ff, #f7f7f7 45%, #eef5ff 80%);
+            color: #262626;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.06);
+            padding: 32px 28px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .logo span { color: #0095f6; }
+        .subtitle {
+            text-align: center;
+            color: #8e8e8e;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        input:focus { outline: none; border-color: #0095f6; box-shadow: 0 0 0 2px rgba(0,149,246,0.15); }
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #555;
+        }
+        .link { color: #0095f6; text-decoration: none; font-weight: 600; font-size: 13px; }
+        .link:hover { text-decoration: underline; }
+        .primary-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0095f6, #0079c8);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0;
+            color: #8e8e8e;
+            font-size: 13px;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e6e6e6;
+        }
+        .social-btn {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            background: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #555;
+        }
+        .error-message {
+            color: #ed4956;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="logo">Social<span>Connect</span></div>
+        <div class="subtitle">Sign in to continue</div>
+        
+        <div class="error-message" id="errorMessage"></div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email or Username</label>
+                <input type="text" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            <div class="action-row">
+                <label class="remember">
+                    <input type="checkbox"> Remember me
+                </label>
+                <a class="link" href="forgot-password.html">Forgot password?</a>
+            </div>
+            <button type="submit" class="primary-btn">Login</button>
+        </form>
+
+        <div class="divider">or continue with</div>
+        <button class="social-btn"><i class="fab fa-google"></i> Continue with Google</button>
+
+        <div class="footer">
+            Don't have an account? <a class="link" href="register.html">Create one</a>
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+            
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('socialConnectUsers') || '[]');
+            
+            // Find user by email/username and password
+            const user = users.find(u => 
+                (u.email === email || u.username === email) && u.password === password
+            );
+            
+            if (user) {
+                // Store current user session
+                localStorage.setItem('scCurrentUser', JSON.stringify(user));
+                window.location.href = 'index.html';
+            } else {
+                showError('Invalid email/username or password');
+            }
+        });
+        
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
